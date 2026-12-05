@@ -10,7 +10,7 @@
   html, body { margin: 0; padding: 0; }
   body { width: 4in; height: 6in; font-family: "Helvetica Neue", Arial, sans-serif; color: #1f2328; }
   .card { width: 4in; height: 6in; display: flex; flex-direction: column; background: #fafaf7; overflow: hidden; }
-  .photo { position: relative; flex: none; height: 2.1in; background: url("../images/house.jpg") center 62% / cover no-repeat; }
+  .photo { position: relative; flex: none; height: 1.6in; background: url("../images/house-flyer.jpg") center 38% / cover no-repeat; }
   .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,18,30,.85), rgba(10,18,30,0) 62%); }
   .title { position: absolute; left: .22in; right: .22in; bottom: .14in; z-index: 1; color: #fff; }
   .eyebrow { font-size: 6.5pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #e7e2d6; margin: 0 0 2pt; }
@@ -48,6 +48,12 @@
   p, li, h1, h2, h3 { text-wrap: pretty; }
   .nw { white-space: nowrap; }
   .cta .rating { font-size: 6.8pt; font-weight: 700; color: #1f3a5f; margin: 0 0 2pt; }
+  .fboxes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .06in; }
+  .fbox { background: #fff; border: 1px solid #ddd9d0; border-radius: 4pt; padding: 3pt 4pt; }
+  .fbox h3 { font-family: "Gelasio", Georgia, serif; font-size: 6.8pt; margin: 0 0 1.5pt; color: #1f3a5f; line-height: 1.1; }
+  .fbox p { font-size: 5.9pt; line-height: 1.25; margin: 0; color: #3d434a; }
+  .istrip { display: grid; grid-template-columns: repeat(3, 1fr); gap: .06in; }
+  .istrip img { width: 100%; height: .5in; object-fit: cover; border-radius: 3pt; display: block; filter: brightness(1.08) contrast(1.04); }
 </style>
 </head>
 <body>
@@ -62,12 +68,13 @@
     </div>
   </div>
   <div class="body">
-    <ul class="features">
-      <li><b>Whole house to yourself</b> – nothing shared, quiet street</li>
-      <li><b>Desk &amp; fast <span class="nw">Wi-Fi</span></b>, full kitchen, washer&nbsp;and&nbsp;dryer</li>
-      <li><b>Self check-in</b> any time after 4 pm, late arrivals welcome</li>
-    </ul>
+    <div class="fboxes">
+      <div class="fbox"><h3>Set up for work</h3><p>Dedicated desk, ergonomic chair and fast <span class="nw">Wi-Fi</span>.</p></div>
+      <div class="fbox"><h3>Comforts of home</h3><p>Full kitchen, own washer &amp; dryer. Nothing shared with other guests.</p></div>
+      <div class="fbox"><h3>Your schedule</h3><p>Smart-lock self check-in after 4&nbsp;pm, late arrivals welcome.</p></div>
+    </div>
     <p class="band">Cheaper than a hotel room · Weekly &amp; monthly discounts</p>
+    <div class="istrip"><img src="../images/kitchen-800.jpg" alt=""><img src="../images/bedroom-desk-800.jpg" alt=""><img src="../images/living-dining-800.jpg" alt=""></div>
     <div class="bottom">
       <div class="qr"><img src="qr-q-photo.svg" alt="QR code to perryvillestay.com"></div>
       <div class="cta">
@@ -81,6 +88,24 @@
   </div>
 </div>
 <script>
+  // ?v=nurse | visit: nursing and vacation versions of the 4x6 card (own QR codes /q/photo-nurse, /q/photo-visit).
+  const v = new URLSearchParams(location.search).get('v');
+  if (v === 'nurse') {
+    document.querySelector('h1').innerHTML = 'Here for a hospital assignment?<br>Your own house, not a room.';
+    document.querySelector('h1').style.fontSize = '14.2pt';
+    document.querySelector('.qr img').src = 'qr-q-photo-nurse.svg';
+    document.querySelector('.drive').textContent = 'Approx. drive times: Mercy\u00a0Hospital\u00a03\u00a0min\u00a0\u00b7 National\u00a0Shrine\u00a04\u00a0min\u00a0\u00b7 downtown\u00a0square\u00a02\u00a0min\u00a0\u00b7 Aldi\u00a04\u00a0min';
+  }
+  if (v === 'visit') {
+    document.querySelector('h1').innerHTML = 'Visiting Perryville?<br>Your own house, not a room.';
+    const fb = document.querySelectorAll('.fbox');
+    fb[0].innerHTML = '<h3>Explore Perry County</h3><p>National Shrine, Veterans Memorial, Saxon heritage sites.</p>';
+    document.querySelector('.band').textContent = 'Longer stay? Weekly & monthly discounts apply automatically';
+    document.querySelector('.qr img').src = 'qr-q-photo-visit.svg';
+    document.querySelector('.drive').textContent = 'Approx. drive times: National\u00a0Shrine\u00a04\u00a0min\u00a0\u00b7 downtown\u00a0square\u00a02\u00a0min';
+  }
+</script>
+<script>
   // Label each page/card with its QR code name, read from the QR image file (qr-q-<code>.svg).
   document.querySelectorAll('.qr img').forEach(img => {
     const m = (img.getAttribute('src') || '').match(/qr-q-([a-z-]+)\.svg/);
@@ -88,7 +113,7 @@
     if (!m || !box) return;
     const host = box.querySelector('.photo') || box;   // inside the photo where there is one
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    const t = document.createElement('span'); t.className = 'qr-tag'; const LABEL = {"flyer": "FL", "bw": "BW", "board": "TB", "half": "HF", "rack": "RK", "rack-visit": "RV", "rack-shrine": "RS", "photo": "PC", "card": "BC", "tg": "FT", "mercy": "FM", "gilster": "FG", "air": "FA", "chamber": "FC", "shrine": "FS", "card-tg": "CT", "card-mercy": "CM", "card-gilster": "CG", "card-air": "CA", "card-chamber": "CC", "card-shrine": "CS"}; t.textContent = LABEL[m[1]] || m[1]; host.appendChild(t);
+    const t = document.createElement('span'); t.className = 'qr-tag'; const LABEL = {"flyer": "FL", "bw": "BW", "board": "TB", "half": "HF", "rack": "RK", "rack-visit": "RV", "rack-shrine": "RS", "photo": "PC", "photo-nurse": "PN", "photo-visit": "PV", "card": "BC", "tg": "FT", "mercy": "FM", "gilster": "FG", "air": "FA", "chamber": "FC", "shrine": "FS", "card-tg": "CT", "card-mercy": "CM", "card-gilster": "CG", "card-air": "CA", "card-chamber": "CC", "card-shrine": "CS"}; t.textContent = LABEL[m[1]] || m[1]; host.appendChild(t);
   });
 </script>
 </body>
