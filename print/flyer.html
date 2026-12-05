@@ -97,14 +97,16 @@
 <script>
   // Location flyers name their own destination first in the drive-times footnote (times from OpenStreetMap routing, rounded up).
   const drive = {
+    nurse:   ['Mercy Hospital 3 min', 'National Shrine 4 min', 'downtown square 2 min', 'Aldi 4 min'],
+    visit:   ['National Shrine 4 min', 'downtown square 2 min'],
     mercy:   ['Mercy Hospital 3 min', 'National Shrine 4 min', 'downtown square 2 min', 'Aldi 4 min'],
     gilster: ['Gilster-Mary Lee 3 min', 'TG Missouri plant 5 min', 'downtown square 2 min', 'Aldi 4 min'],
     air:     ['Perryville Regional Airport about 20 min', 'downtown square 2 min', 'Aldi 4 min'],
     chamber: ['Chamber of Commerce 3 min', 'TG Missouri plant 5 min', 'National Shrine 4 min', 'Aldi 4 min'],
     shrine:  ['National Shrine 4 min', 'TG Missouri plant 5 min', 'downtown square 2 min', 'Aldi 4 min'],
   }[new URLSearchParams(location.search).get('qr')];
-  // The Mercy flyer speaks to hospital staff in its first headline line.
-  if (new URLSearchParams(location.search).get('qr') === 'mercy') { const h = document.querySelector('h1'); h.innerHTML = 'Here for a hospital assignment?<br>Your own house, not a room.'; h.style.fontSize = '33pt'; }
+  // The Mercy flyer and the general nursing flyer speak to hospital staff in their first headline line.
+  if (['mercy','nurse'].includes(new URLSearchParams(location.search).get('qr'))) { const h = document.querySelector('h1'); h.innerHTML = 'Here for a hospital assignment?<br>Your own house, not a room.'; h.style.fontSize = '33pt'; }
   if (drive) document.getElementById('drive').textContent = 'Approx. drive times: ' + drive.map(x => x.replace(/ /g, '\u00a0')).join('\u00a0\u00b7 ');
 </script>
 <script>
@@ -115,8 +117,21 @@
     if (!m || !box) return;
     const host = box.querySelector('.photo') || box;   // inside the photo where there is one
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    const t = document.createElement('span'); t.className = 'qr-tag'; const LABEL = {"flyer": "FL", "bw": "BW", "board": "TB", "half": "HF", "rack": "RK", "rack-visit": "RV", "rack-shrine": "RS", "photo": "PC", "card": "BC", "tg": "FT", "mercy": "FM", "gilster": "FG", "air": "FA", "chamber": "FC", "shrine": "FS", "card-tg": "CT", "card-mercy": "CM", "card-gilster": "CG", "card-air": "CA", "card-chamber": "CC", "card-shrine": "CS"}; t.textContent = LABEL[m[1]] || m[1]; host.appendChild(t);
+    const t = document.createElement('span'); t.className = 'qr-tag'; const LABEL = {"flyer": "FL", "bw": "BW", "board": "TB", "half": "HF", "rack": "RK", "rack-visit": "RV", "rack-shrine": "RS", "photo": "PC", "card": "BC", "tg": "FT", "mercy": "FM", "nurse": "FN", "visit": "FV", "gilster": "FG", "air": "FA", "chamber": "FC", "shrine": "FS", "card-tg": "CT", "card-mercy": "CM", "card-gilster": "CG", "card-air": "CA", "card-chamber": "CC", "card-shrine": "CS"}; t.textContent = LABEL[m[1]] || m[1]; host.appendChild(t);
   });
+</script>
+
+<script>
+  // ?qr=visit: vacation / visitor version (same layout, visitor wording, like rack-card-visit.html).
+  if (new URLSearchParams(location.search).get('qr') === 'visit') {
+    document.querySelector('h1').innerHTML = 'Visiting Perryville?<br>Your own house, not a room.';
+    const f = document.querySelectorAll('.feature');
+    f[0].innerHTML = '<h3>Explore Perry County</h3><p>National Shrine, Veterans Memorial and Saxon heritage sites nearby.</p>';
+    f[1].innerHTML = '<h3>All the comforts of home</h3><p>Full kitchen with dishwasher, own washer &amp; dryer. Nothing shared with other guests.</p>';
+    f[2].innerHTML = '<h3>Arrive on your schedule</h3><p>Self check-in with a smart lock any time after 4\u00a0pm, late arrivals welcome.</p>';
+    document.querySelector('.band').textContent = 'Longer stay? Weekly & monthly discounts apply automatically';
+    const ps = document.querySelectorAll('.cta p'); ps.forEach(p => { if (p.textContent.startsWith('Questions?')) p.textContent = 'Questions? Message us on Airbnb.'; });
+  }
 </script>
 </body>
 </html>
