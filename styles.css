@@ -76,6 +76,12 @@ p { margin: 0 0 1em; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; flex: 1; }
 .gallery__wide img { aspect-ratio: auto; height: 100%; }
 .gallery figcaption { font-size: .9rem; color: var(--muted); padding: 8px 12px; }
+.town { display: grid; gap: 12px; margin-top: 28px; }
+@media (min-width: 760px) { .town { grid-template-columns: 2fr 2fr 1fr; } }
+.town figure { margin: 0; background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.town img { width: 100%; height: auto; flex: 1; object-fit: cover; }
+@media (min-width: 760px) { .town img { height: 100%; } }
+.town figcaption { font-size: .9rem; color: var(--muted); padding: 8px 12px; }
 
 .cta-final { background: var(--accent); color: #fff; }
 .cta-final p { color: #e7e2d6; }
